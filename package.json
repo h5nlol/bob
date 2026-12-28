@@ -1,0 +1,14 @@
+{
+  "name": "bob",
+  "version": "0.1.0",
+  "description": "Bob - local-first desktop assistant",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0"
+  }
+}

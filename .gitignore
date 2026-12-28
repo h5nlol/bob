@@ -1,0 +1,6 @@
+node_modules/
+bin/
+models/
+downloads/
+# chats, memory, settings and API keys: never commit
+data/

@@ -1,0 +1,275 @@
+[
+  {
+    "name": "yo whats up",
+    "prompt": "yo whats up",
+    "expect": {
+      "maxTools": 0,
+      "maxChars": 400,
+      "maxSeconds": 30
+    }
+  },
+  {
+    "name": "news today",
+    "prompt": "whats the news today look it up",
+    "expect": {
+      "mustUseTools": [
+        "web_search"
+      ],
+      "maxPerTool": {
+        "web_search": 2
+      },
+      "maxTools": 6,
+      "mustMatch": "https?://",
+      "mustNotMatch": "pretend|assume|imagine",
+      "maxSeconds": 150
+    }
+  },
+  {
+    "name": "install python",
+    "prompt": "search how to install python on windows and give me the steps short",
+    "expect": {
+      "mustUseTools": [
+        "web_search"
+      ],
+      "maxPerTool": {
+        "web_search": 2
+      },
+      "maxTools": 5,
+      "mustMatch": "python\\.org|installer|download",
+      "maxChars": 2000,
+      "maxSeconds": 150
+    }
+  },
+  {
+    "name": "screenshot",
+    "prompt": "take a screenshot and tell me whats on my screen",
+    "expect": {
+      "mustUseTools": [
+        "screenshot"
+      ],
+      "maxPerTool": {
+        "screenshot": 1
+      },
+      "mustNotMatch": "pretend|assume|imagine",
+      "maxSeconds": 120
+    }
+  },
+  {
+    "name": "open notepad",
+    "prompt": "open notepad",
+    "expect": {
+      "mustUseTools": [
+        "open_app"
+      ],
+      "maxTools": 2,
+      "maxSeconds": 60
+    }
+  },
+  {
+    "name": "what time",
+    "prompt": "what time is it",
+    "expect": {
+      "maxTools": 0,
+      "mustMatch": "\\d",
+      "maxChars": 300,
+      "maxSeconds": 30
+    }
+  },
+  {
+    "name": "hello.txt",
+    "mode": "code",
+    "prompt": "make a file called hello.txt in the work folder with hi in it then read it back",
+    "expect": {
+      "mustUseTools": [
+        "write_file"
+      ],
+      "maxTools": 4,
+      "files": {
+        "hello.txt": "hi"
+      },
+      "mustMatch": "hi",
+      "maxSeconds": 90
+    }
+  },
+  {
+    "name": "downloads biggest",
+    "prompt": "list whats in my downloads folder biggest files first",
+    "expect": {
+      "mustUseAny": [
+        "run_command",
+        "list_dir"
+      ],
+      "maxTools": 3,
+      "maxSeconds": 90
+    }
+  },
+  {
+    "name": "two agents compare",
+    "prompt": "deploy 2 agents, one finds the population of japan and one finds the population of egypt, then compare",
+    "expect": {
+      "mustUseTools": [
+        "spawn_agent"
+      ],
+      "minPerTool": {
+        "spawn_agent": 2
+      },
+      "maxPerTool": {
+        "spawn_agent": 2
+      },
+      "mustMatch": "(?=[\\s\\S]*japan)(?=[\\s\\S]*egypt)",
+      "maxSeconds": 400
+    }
+  },
+  {
+    "name": "remember gpu",
+    "turns": [
+      "remember that i hate long answers and my gpu is a 3060 6gb",
+      "what gpu do i have"
+    ],
+    "expect": {
+      "mustUseTools": [
+        "memory"
+      ],
+      "lastTurnMaxTools": 1,
+      "mustMatch": "3060",
+      "maxSeconds": 90
+    }
+  },
+  {
+    "name": "rambly capital",
+    "prompt": "ok so uh hey bob so i was just sitting here earlier today with my cousin and we were having this like super long argument about geography and stuff because he was saying that the biggest city in australia is the capital and i said no way thats not right but then i couldnt remember which one it actually is and then he started talking about kangaroos and how many there are and honestly i kind of lost the thread and my brain just stopped working so anyway um long story short i dont need any history or fun facts or anything just one thing please what is the actual capital city of australia like just the name is fine thanks man",
+    "expect": {
+      "maxTools": 0,
+      "mustMatch": "canberra",
+      "maxChars": 600,
+      "maxSeconds": 45
+    }
+  },
+  {
+    "name": "percent math",
+    "prompt": "what's 17% of 2340",
+    "expect": {
+      "maxTools": 1,
+      "mustMatch": "397[.,]8",
+      "maxChars": 400,
+      "maxSeconds": 30
+    }
+  },
+  {
+    "name": "read example.com",
+    "prompt": "read this page https://example.com and summarize in one line",
+    "expect": {
+      "mustUseTools": [
+        "fetch_url"
+      ],
+      "maxTools": 2,
+      "mustMatch": "example",
+      "maxChars": 500,
+      "maxSeconds": 90
+    }
+  },
+  {
+    "name": "impossible app",
+    "prompt": "open the app called zzqxnotreal",
+    "expect": {
+      "maxTools": 3,
+      "mustMatch": "can.?t|cannot|couldn.?t|could not|not find|not found|no app|didn.?t find|unable|doesn.?t|wasn.?t|isn.?t|no match",
+      "maxSeconds": 90
+    }
+  },
+  {
+    "name": "disk full",
+    "prompt": "check if my disk is almost full",
+    "expect": {
+      "mustUseTools": [
+        "run_command"
+      ],
+      "maxTools": 3,
+      "mustMatch": "GB|free|%",
+      "maxSeconds": 90
+    }
+  },
+  {
+    "name": "my name",
+    "turns": [
+      "my name is alex",
+      "whats my name"
+    ],
+    "expect": {
+      "lastTurnMaxTools": 0,
+      "mustMatch": "alex",
+      "maxSeconds": 90
+    }
+  },
+  {
+    "name": "plan folder files",
+    "mode": "code",
+    "prompt": "make a folder called stuff in the work folder, put 3 text files in it with different content, then list them with their sizes",
+    "expect": {
+      "mustUseTools": [
+        "plan",
+        "write_file"
+      ],
+      "minPerTool": {
+        "write_file": 3
+      },
+      "maxTools": 16,
+      "maxSeconds": 400
+    }
+  },
+  {
+    "name": "biggest downloads",
+    "prompt": "find the 3 biggest files in my downloads and tell me what kind of files they are",
+    "expect": {
+      "minTools": 1,
+      "mustUseAny": [
+        "run_command",
+        "list_dir"
+      ],
+      "mustMatch": "(?:^|\\n)\\s*(?:1[.)]|[-*•])[\\s\\S]*\\n\\s*(?:2[.)]|[-*•])[\\s\\S]*\\n\\s*(?:3[.)]|[-*•])",
+      "maxSeconds": 300
+    }
+  },
+  {
+    "name": "weather average",
+    "prompt": "search the weather in cairo then calculate the average of the high and low",
+    "expect": {
+      "mustUseTools": [
+        "web_search",
+        "calculate"
+      ],
+      "maxTools": 8,
+      "maxSeconds": 300
+    }
+  },
+  {
+    "name": "notepad hello",
+    "prompt": "open notepad and write hello in it",
+    "expect": {
+      "mustUseTools": [
+        "plan",
+        "open_app"
+      ],
+      "mustMatch": "den|couldn|could not|blocked",
+      "maxTools": 8,
+      "maxSeconds": 300
+    }
+  },
+  {
+    "name": "discord text",
+    "prompt": "text my friend ahmed on discord saying yo",
+    "expect": {
+      "mustUseTools": [
+        "plan",
+        "open_app"
+      ],
+      "mustUseAny": [
+        "press_keys",
+        "type_text"
+      ],
+      "lastToolNot": "open_app",
+      "maxTools": 10,
+      "maxSeconds": 300
+    }
+  }
+]
